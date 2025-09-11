@@ -1,0 +1,14 @@
+Warehouse Management System
+
+Aim: Track stock in warehouses.
+Features:
+
+Hibernate for product–warehouse mapping.
+
+MongoDB for movement logs.
+
+JWT authentication for managers.
+
+Spring Boot REST APIs.
+
+Microservices: Product Service, Warehouse Service.

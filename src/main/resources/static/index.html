@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">    
+<title>Warehouse Stock Manager</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<h2> Warehouse Stock Manager</h2>
+<div class="container">
+  <div class="controls">
+    <select id="itemSelect">
+      <option value="burger">🍔 Burger</option>
+      <option value="pizza">🍕 Pizza</option>
+      <option value="fries">🍟 Fries</option>
+      <option value="hotdog">🌭 Hotdog</option>
+      <option value="taco">🌮 Taco</option>
+      <option value="sandwich">🥪 Sandwich</option>
+      <option value="buns">🥯 Buns</option>
+      <option value="patty">🥩 Patty</option>
+      <option value="meat">🍖 Meat</option>
+      <option value="cheese">🧀 Cheese</option>
+      <option value="pickle">🥒 Pickle</option>
+      <option value="coke">🥤 Coke</option>
+      <option value="shake">🥛 Shake</option>
+      <option value="icecream">🍦 Ice Cream</option>
+      <option value="sauce">🫙 Sauce</option>
+      <option value="onion">🧅 Onion</option>
+      <option value="lettuce">🥬 Lettuce</option>
+      <option value="tomato">🍅 Tomato</option>
+      <option value="chicken">🍗 Chicken</option>
+      <option value="wrap">🌯 Wrap</option>
+    </select>
+<div class="quantity-controls">
+  <button type="button" onclick="changeInputQuantity(-1)">-</button>
+  <input type="number" id="quantityInput" placeholder="0" min="0">
+  <button type="button" onclick="changeInputQuantity(1)">+</button>
+</div>
+<button onclick="addStock()">Add</button>
+  </div>
+<div class="controls search-wrapper">
+  <i class="fas fa-search search-icon"></i>
+  <input type="text" id="search" placeholder="Search food...">
+</div>
+  <h3>Stock List</h3>
+  <ul id="stockList"></ul>
+</div>
+<script src ="app.js"></script>
+</body>
+</html>
