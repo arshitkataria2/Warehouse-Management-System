@@ -15,12 +15,11 @@ It is designed to be **scalable, secure, and easy to use**.
 
 ## 🛠️ Technology Stack
 - **Backend**: Java, Spring Boot  
-- **Databases**:  
-  - MySQL/PostgreSQL → Relational data (Product–Warehouse mapping with Hibernate)  
-  - MongoDB → Non-relational data (movement logs)  
+- **Databases**:   
+  - MongoDB
 - **Authentication**: JWT (JSON Web Token)  
 - **Build Tool**: Maven  
-- **Deployment**: Docker (recommended for microservices)  
+- **Deployment**: Localhost 
 
 ## 📝 Prerequisites
 
