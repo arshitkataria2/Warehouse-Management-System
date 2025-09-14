@@ -19,7 +19,7 @@ public class SecurityConfig {
                     "/login.html","/register.html",
                     "/index.html","/index.css","/app.js","/stocks.html","/stocks.js"
                 ).permitAll()
-                .requestMatchers("/api/**").authenticated()
+                .requestMatchers("/api/**").hasRole("MANAGER")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(new JwtFilter(), UsernamePasswordAuthenticationFilter.class);

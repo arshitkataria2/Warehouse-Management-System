@@ -39,4 +39,4 @@ Run the following in the Terminal
 
 - [Arshit Kataria (2310991793)](https://github.com/arshitkataria2)
 - [Arshdeep Singh (230991792)](https://github.com/arshdeep4450) 
-- [Mehakpreet Kaur (230991778)](https://github.com)
+- [Mehakpreet Kaur (230991778)](https://github.com/Mehak-1119)

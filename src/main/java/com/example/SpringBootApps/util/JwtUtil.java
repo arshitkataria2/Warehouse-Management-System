@@ -1,21 +1,20 @@
 package com.example.SpringBootApps.util;
 
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import java.util.Date;
 import java.security.Key;
-import java.util.Base64;
 
 public class JwtUtil {
 
-    private static final String SECRET = "mySuperSecretKeyForJWT1234567890"; // fixed secret
-    private static final long EXPIRATION = 1000 * 60 * 60; // 1 hour
+    private static final String SECRET = "mySuperSecretKeyForJWT1234567890mySuperSecretKeyForJWT";
+    private static final long EXPIRATION = 1000 * 60 * 60;
     private static final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
 
-    public static String generateToken(String username){
+    public static String generateToken(String username, String role){
         return Jwts.builder()
                 .setSubject(username)
+                .claim("role", role)
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION))
                 .signWith(key)
                 .compact();
@@ -27,5 +26,9 @@ public class JwtUtil {
 
     public static String extractUsername(String token){
         return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token).getBody().getSubject();
+    }
+
+    public static String extractRole(String token){
+        return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token).getBody().get("role", String.class);
     }
 }

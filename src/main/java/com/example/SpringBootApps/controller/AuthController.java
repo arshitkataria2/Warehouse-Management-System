@@ -18,9 +18,9 @@ public class AuthController {
 
     @PostMapping("/register")
     public String register(@RequestBody User u){
-        if(userRepository.findByUsername(u.getUsername()) != null)
-            return "User exists";
+        if(userRepository.findByUsername(u.getUsername()) != null) return "User exists";
         u.setPassword(encoder.encode(u.getPassword()));
+        u.setRole("ROLE_MANAGER");
         userRepository.save(u);
         return "User registered";
     }
@@ -29,8 +29,7 @@ public class AuthController {
     public String login(@RequestBody User u){
         User user = userRepository.findByUsername(u.getUsername());
         if(user != null && encoder.matches(u.getPassword(), user.getPassword())){
-            // Use database user object to generate token
-            return JwtUtil.generateToken(user.getUsername());
+            return JwtUtil.generateToken(user.getUsername(), user.getRole());
         }
         return "Invalid credentials";
     }
