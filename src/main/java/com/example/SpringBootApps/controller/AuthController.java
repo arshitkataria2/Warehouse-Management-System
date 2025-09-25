@@ -20,7 +20,7 @@ public class AuthController {
 public String register(@RequestBody User u){
     if(userRepository.findByUsername(u.getUsername()) != null) return "User exists";
     u.setPassword(encoder.encode(u.getPassword()));
-    u.setRole("ROLE_USER"); // default role
+    u.setRole("ROLE_USER"); 
     userRepository.save(u);
     return "User registered";
 }

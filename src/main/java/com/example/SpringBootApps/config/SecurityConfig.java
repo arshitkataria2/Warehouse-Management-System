@@ -21,10 +21,10 @@ public class SecurityConfig {
                     "/index.html","/index.css","/app.js","/stocks.html","/stocks.js"
                 ).permitAll()
 
-                // Allow users to GET stock (view only)
+                
                 .requestMatchers(HttpMethod.GET, "/api/stocks/**").hasAnyRole("USER","MANAGER")
 
-                // Keep manager-only for POST/PUT/DELETE
+                
                 .requestMatchers("/api/**").hasRole("MANAGER")
 
                 .anyRequest().authenticated()
