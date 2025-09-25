@@ -16,14 +16,16 @@ public class AuthController {
         this.userRepository = userRepository;
     }
 
-    @PostMapping("/register")
-    public String register(@RequestBody User u){
-        if(userRepository.findByUsername(u.getUsername()) != null) return "User exists";
-        u.setPassword(encoder.encode(u.getPassword()));
-        u.setRole("ROLE_MANAGER");
-        userRepository.save(u);
-        return "User registered";
-    }
+@PostMapping("/register")
+public String register(@RequestBody User u){
+    if(userRepository.findByUsername(u.getUsername()) != null) return "User exists";
+    u.setPassword(encoder.encode(u.getPassword()));
+    u.setRole("ROLE_USER"); // default role
+    userRepository.save(u);
+    return "User registered";
+}
+
+
 
     @PostMapping("/login")
     public String login(@RequestBody User u){
